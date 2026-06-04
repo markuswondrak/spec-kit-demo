@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "workflows": {
+    "speckit": {
+      "name": "Full SDD Cycle",
+      "version": "1.0.0",
+      "description": "Runs specify \u2192 plan \u2192 tasks \u2192 implement with review gates",
+      "source": "bundled",
+      "installed_at": "2026-06-04T17:25:41.726873+00:00",
+      "updated_at": "2026-06-04T17:25:41.726887+00:00"
+    },
+    "spec-kit-extended-flow": {
+      "name": "Spec-Kit Extended Flow \u2014 SDD Lifecycle with QA Review and Documentation Reconciliation",
+      "version": "1.0.0",
+      "description": "Runs specification, planning, tasks, implementation, QA review loop, and documentation reconciliation. Constitution, planning constraints, and documentation initialization are prerequisites \u2014 run them before this workflow.",
+      "source": ".specify/presets/spec-kit-extended-flow/workflow.yml",
+      "installed_at": "2026-06-04T18:23:30.483949+00:00",
+      "updated_at": "2026-06-04T18:36:11.082607+00:00"
+    }
+  }
+}

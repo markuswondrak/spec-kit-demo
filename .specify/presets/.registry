@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "spec-kit-extended-flow": {
+      "version": "0.1.1",
+      "source": "local",
+      "manifest_hash": "sha256:d0e56f89da1ecaa04332d9305e7f7859cc334e1870b0fe646e3c13ead58799eb",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {},
+      "registered_skills": [],
+      "installed_at": "2026-06-04T18:35:25.058234+00:00"
+    }
+  }
+}
