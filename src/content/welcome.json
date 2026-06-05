@@ -1,0 +1,24 @@
+{
+  "title": "Welcome to FinControl",
+  "subtitle": "Your Personal Financial Management Companion",
+  "description": "FinControl helps you track expenses, manage budgets, and achieve your financial goals with precision and confidence. Take control of your finances today.",
+  "features": [
+    {
+      "icon": "📊",
+      "title": "Expense Tracking",
+      "description": "Monitor your spending patterns and categorize transactions automatically."
+    },
+    {
+      "icon": "💰",
+      "title": "Budget Management",
+      "description": "Set and track budgets for different categories to stay on target."
+    },
+    {
+      "icon": "📈",
+      "title": "Financial Insights",
+      "description": "Get actionable insights and reports to make informed financial decisions."
+    }
+  ],
+  "ctaText": "Get Started",
+  "ctaLink": "/dashboard"
+}
