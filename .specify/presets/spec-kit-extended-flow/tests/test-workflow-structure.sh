@@ -70,12 +70,25 @@ assert_executable() {
     fi
 }
 
+assert_file_not_exists() {
+    local file="$1"
+    local msg="$2"
+    if [ ! -f "$file" ]; then
+        echo "PASS: $msg"
+        ((PASSED++)) || true
+    else
+        echo "FAIL: $msg"
+        echo "  File still exists: $file"
+        ((FAILED++)) || true
+    fi
+}
+
 CREATE_BRANCH_SCRIPT="$PROJECT_DIR/scripts/create-branch.sh"
 CLEANUP_SCRIPT="$PROJECT_DIR/scripts/cleanup-feature.sh"
 COMMIT_PR_SCRIPT="$PROJECT_DIR/scripts/commit-and-pr.sh"
 EXTRACT_VERDICT_SCRIPT="$PROJECT_DIR/scripts/extract-verdict.sh"
-REVIEWER_FILE="$PROJECT_DIR/commands/speckit-extendedflow.reviewer.md"
-FIXER_FILE="$PROJECT_DIR/commands/speckit-extendedflow.fix.md"
+REVIEWER_FILE="$PROJECT_DIR/commands/speckit.extendedflow.reviewer.md"
+FIXER_FILE="$PROJECT_DIR/commands/speckit.extendedflow.fix.md"
 
 echo "=== Test Suite: workflow.yml structure ==="
 echo ""
@@ -111,9 +124,25 @@ assert_executable "$EXTRACT_VERDICT_SCRIPT" "extract-verdict.sh is executable"
 assert_contains "$EXTRACT_VERDICT_SCRIPT" "review-findings-" "extract-verdict.sh reads review-findings-*-*.md"
 assert_contains "$EXTRACT_VERDICT_SCRIPT" "PASS|FAIL" "extract-verdict.sh validates PASS/FAIL verdict"
 
-assert_file_exists "$FIXER_FILE" "speckit-extendedflow.fix.md exists"
+assert_file_exists "$FIXER_FILE" "speckit.extendedflow.fix.md exists"
 assert_contains "$FIXER_FILE" "surgical" "Fixer makes surgical fixes"
 assert_contains "$FIXER_FILE" "Do NOT re-implement from scratch" "Fixer does not re-implement"
+
+# Verify dotted-namespace command files exist
+DOCUMENTATION_FILE="$PROJECT_DIR/commands/speckit.extendedflow.documentation.md"
+DOCUMENTATION_INIT_FILE="$PROJECT_DIR/commands/speckit.extendedflow.documentation-init.md"
+assert_file_exists "$DOCUMENTATION_FILE" "speckit.extendedflow.documentation.md exists"
+assert_file_exists "$DOCUMENTATION_INIT_FILE" "speckit.extendedflow.documentation-init.md exists"
+
+# Verify old hyphenated command files no longer exist
+OLD_REVIEWER_FILE="$PROJECT_DIR/commands/speckit-extendedflow.reviewer.md"
+OLD_FIXER_FILE="$PROJECT_DIR/commands/speckit-extendedflow.fix.md"
+OLD_DOCUMENTATION_FILE="$PROJECT_DIR/commands/speckit-extendedflow.documentation.md"
+OLD_DOCUMENTATION_INIT_FILE="$PROJECT_DIR/commands/speckit-extendedflow.documentation-init.md"
+assert_file_not_exists "$OLD_REVIEWER_FILE" "Old hyphenated reviewer file removed"
+assert_file_not_exists "$OLD_FIXER_FILE" "Old hyphenated fixer file removed"
+assert_file_not_exists "$OLD_DOCUMENTATION_FILE" "Old hyphenated documentation file removed"
+assert_file_not_exists "$OLD_DOCUMENTATION_INIT_FILE" "Old hyphenated documentation-init file removed"
 
 # --- Workflow checks ---
 
@@ -162,10 +191,22 @@ assert_contains "$WORKFLOW_FILE" "id: fix-loop" "Workflow has fix-loop"
 assert_contains "$WORKFLOW_FILE" "type: do-while" "Workflow has do-while loop"
 assert_contains "$WORKFLOW_FILE" "id: fix" "Workflow has fix step"
 assert_contains "$WORKFLOW_FILE" "id: fix-verdict" "Workflow has fix-verdict step"
-assert_contains "$WORKFLOW_FILE" "speckit.extendedflow.reviewer" "Workflow calls reviewer command with canonical namespace"
-assert_contains "$WORKFLOW_FILE" "speckit.extendedflow.fix" "Workflow calls fix command with canonical namespace"
-assert_contains "$WORKFLOW_FILE" "speckit.extendedflow.documentation" "Workflow calls documentation command with canonical namespace"
-assert_not_contains "$WORKFLOW_FILE" "command: speckit-extendedflow" "Workflow does not use hyphenated commands that Spec Kit double-prefixes"
+assert_contains "$WORKFLOW_FILE" "speckit.extendedflow.fix" "Workflow calls fix command"
+assert_contains "$WORKFLOW_FILE" "speckit.extendedflow.reviewer" "Workflow uses dotted namespace for reviewer"
+assert_contains "$WORKFLOW_FILE" "speckit.extendedflow.documentation" "Workflow uses dotted namespace for documentation"
+assert_not_contains "$WORKFLOW_FILE" "speckit-extendedflow.reviewer" "Workflow does not use hyphenated namespace for reviewer"
+assert_not_contains "$WORKFLOW_FILE" "speckit-extendedflow.fix" "Workflow does not use hyphenated namespace for fix"
+assert_not_contains "$WORKFLOW_FILE" "speckit-extendedflow.documentation" "Workflow does not use hyphenated namespace for documentation"
+
+# Verify preset.yml uses dotted namespace
+PRESET_FILE="$PROJECT_DIR/preset.yml"
+assert_contains "$PRESET_FILE" 'name: "speckit.extendedflow.reviewer"' "Preset uses dotted namespace for reviewer"
+assert_contains "$PRESET_FILE" 'name: "speckit.extendedflow.fix"' "Preset uses dotted namespace for fix"
+assert_contains "$PRESET_FILE" 'name: "speckit.extendedflow.documentation"' "Preset uses dotted namespace for documentation"
+assert_contains "$PRESET_FILE" 'name: "speckit.extendedflow.documentation-init"' "Preset uses dotted namespace for documentation-init"
+assert_not_contains "$PRESET_FILE" 'name: "speckit-extendedflow.reviewer"' "Preset does not use hyphenated namespace for reviewer"
+assert_not_contains "$PRESET_FILE" 'name: "speckit-extendedflow.fix"' "Preset does not use hyphenated namespace for fix"
+assert_not_contains "$PRESET_FILE" 'name: "speckit-extendedflow.documentation"' "Preset does not use hyphenated namespace for documentation"
 assert_contains "$WORKFLOW_FILE" "steps.fix-verdict.output.stdout" "Fix loop condition references fix-verdict"
 
 # --- Functional tests for the external script ---

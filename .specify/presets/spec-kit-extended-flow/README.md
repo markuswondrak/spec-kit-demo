@@ -63,6 +63,25 @@ Run these BEFORE the workflow — they set up your project's foundation:
 
 The workflow assumes your project is already initialized (`specify init`) and has a constitution in place. The plan step infers tech stack/architecture from your existing project — no planning constraints input needed at runtime.
 
+### Known issue: Spec-Kit < v0.9.5
+
+Spec-Kit versions before v0.9.5 have a bug ([github/spec-kit#2862](https://github.com/github/spec-kit/issues/2862)) that silently drops preset commands with three-part names (`speckit.<domain>.<cmd>`) during installation if the corresponding extension directory doesn't exist.
+
+**Workaround:** Create an empty extension directory before installing the preset:
+
+```bash
+mkdir -p .specify/extensions/extendedflow
+```
+
+Then reinstall:
+
+```bash
+specify preset remove spec-kit-extended-flow
+specify preset add --from https://github.com/markuswondrak/spec-kit-extended-flow/releases/latest/download/spec-kit-extended-flow.zip
+```
+
+This is not needed once Spec-Kit v0.9.5+ is installed (the bug is fixed in that version).
+
 ## Installation notes
 
 `specify preset add --from` expects a ZIP package URL. Do not pass the GitHub repository landing page URL; that downloads HTML, not a preset package.
@@ -170,9 +189,9 @@ Run these standalone outside the workflow:
 |-----------|------|------|
 | Preset manifest | `preset.yml` | Registers commands and templates |
 | Workflow | `workflow.yml` | Orchestrates the lifecycle |
-| Reviewer | `commands/speckit-extendedflow.reviewer.md` | QA agent system prompt |
-| Documentation | `commands/speckit-extendedflow.documentation.md` | Doc agent system prompt |
-| Documentation init | `commands/speckit-extendedflow.documentation-init.md` | Doc bootstrap agent |
+| Reviewer | `commands/speckit.extendedflow.reviewer.md` | QA agent system prompt |
+| Documentation | `commands/speckit.extendedflow.documentation.md` | Doc agent system prompt |
+| Documentation init | `commands/speckit.extendedflow.documentation-init.md` | Doc bootstrap agent |
 | Review template | `templates/review-findings.md` | Structured review output |
 | Doc template | `templates/documentation.md` | Structured doc output |
 | Doc init template | `templates/documentation-init.md` | Init report template |

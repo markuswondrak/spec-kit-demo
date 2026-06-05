@@ -3,7 +3,7 @@ schema_version: "1.0"
 preset:
   id: "spec-kit-extended-flow"
   name: "Spec-Kit Extended Flow"
-  version: "0.2.0"
+  version: "0.3.0"
   description: "SDD workflow with QA review loop, automated documentation reconciliation, and issue-to-PR automation. Constitution, planning constraints, and documentation initialization are prerequisites — handled outside the workflow."
   author: "Markus Wondrak"
   repository: "https://github.com/markuswondrak/spec-kit-extended-flow"
@@ -26,23 +26,17 @@ provides:
 
     - type: "command"
       name: "speckit.extendedflow.reviewer"
-      file: "commands/speckit-extendedflow.reviewer.md"
-      aliases:
-        - "speckit-extendedflow.reviewer"
+      file: "commands/speckit.extendedflow.reviewer.md"
       description: "QA Reviewer agent — analyzes implementation against spec and outputs PASS/FAIL"
 
     - type: "command"
       name: "speckit.extendedflow.fix"
-      file: "commands/speckit-extendedflow.fix.md"
-      aliases:
-        - "speckit-extendedflow.fix"
+      file: "commands/speckit.extendedflow.fix.md"
       description: "Fix agent — makes targeted, surgical fixes for review findings without re-implementing from scratch"
 
     - type: "command"
       name: "speckit.extendedflow.documentation"
-      file: "commands/speckit-extendedflow.documentation.md"
-      aliases:
-        - "speckit-extendedflow.documentation"
+      file: "commands/speckit.extendedflow.documentation.md"
       description: "Documentation agent — maintains layered documentation as truth of intent, flags code-vs-docs conflicts"
 
     - type: "template"
@@ -52,9 +46,7 @@ provides:
 
     - type: "command"
       name: "speckit.extendedflow.documentation-init"
-      file: "commands/speckit-extendedflow.documentation-init.md"
-      aliases:
-        - "speckit-extendedflow.documentation-init"
+      file: "commands/speckit.extendedflow.documentation-init.md"
       description: "Documentation init agent — bootstraps layered documentation structure for existing projects"
 
 tags:

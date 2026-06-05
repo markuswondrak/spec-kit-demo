@@ -93,10 +93,14 @@ Must preserve:
 - **Doc Reconciliation**: The post-implementation step that updates layered documentation and flags code-vs-docs conflicts.
 - **Spec-Kit Contract**: The interface between workflow steps where `stdout` of one step becomes the `args` of the next.
 
+## Known Issues
+
+- **Spec-Kit < v0.9.5 registration bug**: Preset commands with three-part names (`speckit.extendedflow.*`) are silently dropped during `specify preset add` if `.specify/extensions/extendedflow/` does not exist. Workaround: `mkdir -p .specify/extensions/extendedflow` before installing. Fixed upstream in Spec-Kit v0.9.5+.
+
 ## Pointers to Depth
 
 - **Workflow steps & gates**: See `workflow.yml`
-- **Agent behaviors**: See `commands/speckit-extendedflow.reviewer.md`, `commands/speckit-extendedflow.documentation.md`
+- **Agent behaviors**: See `commands/speckit.extendedflow.reviewer.md`, `commands/speckit.extendedflow.documentation.md`
 - **Output templates**: See `templates/review-findings.md`, `templates/documentation.md`
 - **Input resolution logic**: See `scripts/resolve-spec.sh`
 - **Branch creation, cleanup, and PR logic**: See `scripts/create-branch.sh`, `scripts/cleanup-feature.sh`, `scripts/commit-and-pr.sh`

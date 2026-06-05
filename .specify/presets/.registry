@@ -2,21 +2,21 @@
   "schema_version": "1.0",
   "presets": {
     "spec-kit-extended-flow": {
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source": "local",
-      "manifest_hash": "sha256:666672a730adc8d3e287df34320efd015fd086022f9bb24aa4f2e55cd23ab698",
+      "manifest_hash": "sha256:71bd76f0faa399582bcc08444f9ea851b61729700592295e1e2200b4d6572124",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
         "opencode": [
-          "speckit-extendedflow.reviewer",
-          "speckit-extendedflow.fix",
-          "speckit-extendedflow.documentation",
-          "speckit-extendedflow.documentation-init"
+          "speckit.extendedflow.reviewer",
+          "speckit.extendedflow.fix",
+          "speckit.extendedflow.documentation",
+          "speckit.extendedflow.documentation-init"
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-06-05T08:53:10.332788+00:00"
+      "installed_at": "2026-06-05T16:52:29.534038+00:00"
     }
   }
 }
