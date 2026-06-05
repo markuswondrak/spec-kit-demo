@@ -15,7 +15,7 @@
       "description": "Runs specification, planning, tasks, implementation, QA review loop, and documentation reconciliation. Constitution, planning constraints, and documentation initialization are prerequisites \u2014 run them before this workflow. When started from a GitHub issue, automatically creates a feature branch, cleans up temporary files, and opens a pull request.",
       "source": ".specify/presets/spec-kit-extended-flow/workflow.yml",
       "installed_at": "2026-06-04T18:23:30.483949+00:00",
-      "updated_at": "2026-06-05T16:52:29.745697+00:00"
+      "updated_at": "2026-06-05T17:03:46.848330+00:00"
     }
   }
 }
